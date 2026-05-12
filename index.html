@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+   <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Syne+Mono&display=swap');
+</style>
+</head>
+<body>
+  <audio id="hover-sound" src="assets/hover.wav"></audio>
+  <audio id="bg-music" loop>
+  <source src="assets/Ambient Fabric - The Path.ogg" type="audio/mpeg">
+</audio>
+
+<button id="musicbtn" onclick="toggleMusic()" id="music-btn"><p style="opacity: 0.5 ;font-size: small;">sound</p></button>
+
+<script>
+function toggleMusic() {
+  const music = document.getElementById("bg-music");
+  const btn = document.getElementById("music-btn");
+
+  if (music.paused) {
+    music.play();
+    btn.textContent = "Pause";
+  } else {
+    music.pause();
+    btn.textContent = "Play";
+  }
+}
+</script>
+
+  <div class="texture"></div>
+  <div class="frame" id="mainframe"></div>
+  <svg xmlns="assets/texture" width="0" height="0" style="position:absolute; visibility:hidden;">
+    <filter id="imgNoise">
+      <feTurbulence id="noiseTurb" type="fractalNoise" baseFrequency="0.01 0.01" numOctaves="1" seed="20" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="35" xChannelSelector="R" yChannelSelector="G" />
+      <animate xlink:href="#noiseTurb" attributeName="baseFrequency" values="0.01 0.01; 0.03 0.03; 0.01 0.01" dur="30s" repeatCount="indefinite" />
+    </filter>
+  <svg style="display:none;">
+    
+  <filter id="blur-horizontal">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="400,0" />
+  </filter>
+</svg>
+  </svg>
+    <section class="page" id="title">
+      <div class="dot-grid"></div>
+      <div class="textbox" id="titletext">
+        <img class="img" id="title-hand" src="assets/nine.png" alt="">
+        <div class="box" id="titlebox""><h1 class="title" id="rules">Rul3s</h1>
+        <h2 class="title" id="of">of</h2>
+        <h1 class="title" id="nines">Nin3s.</h1></div>
+      </div>
+    </section>
+    <section class="page" id="page0">
+      <button class="butt" id="offerbutton">
+        <p class="offer" id="life1">I offer my <strong>life</strong></p>
+        <p class="offer" id="life2">I offer my <strong>life</strong></p>
+        <p class="offer" id="life3">I offer my <strong>life</strong></p>
+        <p class="offer" id="life4">I offer my <strong>life</strong></p>
+        <p class="offer" id="life5">I offer my <strong>life</strong></p>
+        <p class="offer" id="life6">I offer my <strong>life</strong></p>
+        <p class="offer" id="life7">I offer my <strong>life</strong></p>
+        <p class="offer" id="life8">I offer my <strong>life</strong></p>
+      </button>
+      <div id="pagelife">
+        <p id="line1">I offer my <strong>life</strong></p>
+      </div>
+    </section>
+    <section class="page" id="page1">
+      <p id="line4">cursed</p>
+      <p id="line5">in this</p>
+      <p id="line6"><strong>shrine</strong></p>
+        <img class="image" id="rib" src="assets/ribcage.png" alt="">
+        <img class="image" id="ribheat" src="assets/ribcage-heat.png" alt="">
+    </section>
+    <section class="page" id="page2">
+      <div id="page2-graphic"> 
+        <img class="image gif" id="gif1" src="assets/eye4.gif" alt="">
+        <img class="image gif" id="gif2" src="assets/eyes1.gif" alt="">
+        <img class="image gif" id="gif3" src="assets/eyes2.gif" alt="">
+      </div>
+      <p id="brokenroots">broken roots entwined</p>\
+      <p id="breakingdown">And I feel my inside breaking down</p>
+      <p id="bury">I bury it</p>
+      <p id="intime"><strong>in time</strong></p>
+    </section>
+
+
+    <section class="page" id="page3">
+      <div class="imgbox">
+      <p class="page3-text">I want to be part of light</p>
+      <p class="page3-text"><strong>Detritus</strong> open up my mine</p>
+     <p class="page3-text"> If that's what you like</p>
+     <p class="page3-text">Your lesions will blur</p>
+     <p class="page3-text"><strong>the line</strong></p>
+     </div>
+<div class="page3-graphic" id="gra-1">
+  <img class="image" src="assets/fetal1.png" alt="">
+  <img class="image" src="assets/fetal2.png" alt="">
+</div>
+<div class="page3-graphic" id="gra-2">
+  <img class="image" src="assets/fetal3.png" alt="">
+  <img class="image" src="assets/fetal4.png" alt="">
+</div>
+<div class="page3-graphic" id="gra-3">
+  <img class="image" src="assets/fetal5.png" alt="">
+  <img class="image" src="assets/fetal6.png" alt="">
+</div>
+    </section>
+
+
+
+    <section class="page" id="pagenine">
+<p id="line10">I, I had a dream force the rules of nines.</p>
+<div id="page4-graphic">
+
+  <div class="img-box">
+    <img class="image" id="img1" src="assets/fullbod1.png">
+    <p class="count" id="count-1">rule</p>
+  </div>
+
+  <div class="img-box">
+    <img class="image" id="img2" src="assets/fullbod2.png">
+    <p class="count" id="count-2">of</p>
+  </div>
+
+  <div class="img-box">
+    <img class="image" id="img3" src="assets/fullbod3.png">
+    <p class="count" id="count-3">nine</p>
+  </div>
+
+</div>
+    </section>
+
+
+
+
+
+    <section class="page" id="pagerules">
+  <div class="bg-container">
+
+  </div>
+  <div id="boxes-contain">
+<div class="boxdif" id="box1"></div>
+<div class="boxdif" id="box2"></div>
+<div class="boxdif" id="box3"></div>
+<div class="boxdif" id="box4"></div>
+<div class="boxdif" id="box5"></div>
+<div class="boxdif" id="box6"></div>
+<div class="boxdif" id="box7"></div>
+</div>
+  <div id="premonition">
+    <p>Living in premonition, flowing from the same place i learn to give in</p>
+    <p>It’s such a strange place so full of opposing forces.</p>
+  </div>
+</section>
+
+    <script>
+      const page1 = document.getElementById('page1');
+      const overlay = document.getElementById('ribheat');
+      const hardEdge = 0.55; // 0-1, lower = softer edge
+
+      const getRadius = () => Math.round(Math.max(page1.clientWidth, page1.clientHeight) * 0.1); // responsive radius
+
+      function setMask(x, y, r = getRadius()) {
+        const sharp = Math.round(r * hardEdge);
+        const mask = `radial-gradient(circle ${r}px at ${x}px ${y}px, rgba(0,0,0,1) ${sharp}px, rgba(0,0,0,0) ${r}px)`;
+        overlay.style.maskImage = mask;
+        overlay.style.webkitMaskImage = mask;
+      }
+
+      page1.addEventListener('mousemove', (e) => {
+        setMask(e.offsetX, e.offsetY);
+      });
+
+      page1.addEventListener('mouseenter', (e) => {
+        setMask(e.offsetX, e.offsetY);
+      });
+
+      page1.addEventListener('mouseleave', () => {
+        overlay.style.maskImage = 'radial-gradient(circle 0px at 0px 0px, rgba(0,0,0,1) 0px, rgba(0,0,0,0) 0px)';
+        overlay.style.webkitMaskImage = 'radial-gradient(circle 0px at 0px 0px, rgba(0,0,0,1) 0px, rgba(0,0,0,0) 0px)';
+      });
+    </script>
+    <section class="page" id="page4">
+        
+    <img class="svg" id="body-outline" src="assets/bodyoutline.svg" alt="" width="250" height="100">
+
+  <div id="last-text">
+    <p>In time</p>
+    <p>I learned the rules of a sadist </p>
+      <p>Entwined till there’s <strong>nothing</strong> left to strain</p>
+      <p>No body full of pain to take from</p>
+   </div>
+   <div class="grid-bg">
+   <p class="counter">no</p>
+   <p class="counter">body</p>
+   <p class="counter">full</p>
+   <p class="counter">of</p>
+   <p class="counter">pain</p>
+   <p class="counter">to</p>
+   <p class="counter">take</p>
+   <p class="counter">from</p>
+   <p class="counter">no</p>
+   <p class="counter">body</p>
+   <p class="counter">full</p>
+   <p class="counter">of</p>
+   <p class="counter">pain</p>
+   <p class="counter">to</p>
+   <p class="counter">take</p>
+   <p class="counter">from</p>
+   <p class="counter">no</p>
+    <p class="counter">body</p>
+   <p class="counter">full</p>
+   <p class="counter">of</p>
+   <p class="counter">pain</p>
+   <p class="counter">to</p>
+   <p class="counter">take</p>
+    <p class="counter">from</p>
+   <p class="counter">no</p>
+   <p class="counter">body</p>
+   <p class="counter">full</p>
+   <p class="counter">of</p>
+   <p class="counter">pain</p>
+   <p class="counter">to</p>
+    <p class="counter">take</p>
+   <p class="counter">from</p>
+   <p class="counter">no</p>
+    <p class="counter">body</p>
+   <p class="counter">full</p>
+   <p class="counter">of</p>
+   <p class="counter">pain</p>
+   <p class="counter">to</p>
+   <p class="counter">take</p>
+    <p class="counter">from</p>
+   <p class="counter">no</p>
+   <p class="counter">body</p>
+   <p class="counter">full</p>
+   <p class="counter"></p>
+   </div>
+  <div class="draggable-box" id="head" style="top: 130px; left: 75%;">
+    <img src="assets/bodyparts/head.png" class="drag-handle">
+    <p class="percentage">9%</p>
+  </div>
+
+  <div class="draggable-box" id="torso" style="top: 230px; left: 72.5%;">
+    <img src="assets/bodyparts/torso.png" class="drag-handle">
+    <p class="percentage">9%</p>
+  </div>
+  <div class="draggable-box" id="armleft" style="top: 230px; left: 80%;">
+    <img src="assets/bodyparts/armleft.png" class="drag-handle">
+    <p class="percentage">9%</p>
+  </div>
+  <div class="draggable-box" id="armright" style="top: 180px; left:70%;">
+    <img src="assets/bodyparts/armright.png" class="drag-handle">
+    <p class="percentage">9%</p>
+  </div>
+  <div class="draggable-box" id="legleft" style="top: 350px; left: 75%;">
+    <img src="assets/bodyparts/legleft.png" class="drag-handle">
+    <p class="percentage">18%</p>
+  </div>
+  <div class="draggable-box" id="legright" style="top: 350px; left: 69%;">
+    <img src="assets/bodyparts/legright.png" class="drag-handle">
+    <p class="percentage">18%</p>
+  </div>
+  <div class="draggable-box" id="torsobot" style="top: 380px; left: 72.5%;">
+    <img src="assets/bodyparts/torsobot.png" class="drag-handle">
+    <p class="percentage">9%</p>
+  </div>
+</section>
+    <script>
+      
+ // 1. Configuration & State
+let activeElement = null;
+let offsetX = 0;
+let offsetY = 0;
+
+// Get the main container that limits the movement
+const container = document.getElementById("page4");
+
+// 2. The "Grab" Logic
+// We listen on the container for any mouse clicks
+container.addEventListener("mousedown", (e) => {
+  // Only trigger if the user clicks an element with the 'drag-handle' class
+  if (e.target.classList.contains("drag-handle")) {
+    
+    // We grab the parent box (the wrapper) to move the whole unit
+    activeElement = e.target.parentElement; 
+    
+    // Get the current position of the box relative to the screen
+    const rect = activeElement.getBoundingClientRect();
+    
+    // Calculate the distance from the mouse to the top-left corner of the box
+    // This prevents the box from "snapping" to the mouse cursor
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    
+    // Visual Polish: Bring to front and change cursor
+    activeElement.style.zIndex = 1000;
+    activeElement.style.cursor = "grabbing";
+    
+    // Stop the browser from trying to drag the image file itself
+    e.preventDefault();
+  }
+});
+
+// 3. The "Drag" Logic
+// We listen on 'document' so the mouse doesn't "lose" the box if moving fast
+document.addEventListener("mousemove", (e) => {
+  if (!activeElement) return;
+
+  // Find where the container is on the screen
+  const containerRect = container.getBoundingClientRect();
+  
+  // Calculate the new X and Y relative to the container's top-left corner
+  let newX = e.clientX - containerRect.left - offsetX;
+  let newY = e.clientY - containerRect.top - offsetY;
+
+  // --- BOUNDARY CLAMPING ---
+  // This keeps the images from being dragged outside the section
+  const maxX = containerRect.width - activeElement.offsetWidth;
+  const maxY = containerRect.height - activeElement.offsetHeight;
+
+  // Clamp the values between 0 and the max width/height
+  newX = Math.max(0, Math.min(newX, maxX));
+  newY = Math.max(0, Math.min(newY, maxY));
+
+  // Apply the position
+  activeElement.style.left = `${newX}px`;
+  activeElement.style.top = `${newY}px`;
+});
+
+// 4. The "Drop" Logic
+document.addEventListener("mouseup", () => {
+  if (activeElement) {
+    // Reset visual state
+    activeElement.style.zIndex = 10; 
+    activeElement.style.cursor = "grab";
+    
+    // Clear the active element so movement stops
+    activeElement = null;
+  }
+});
+    </script>
+</body>
+</html>
+</body>
+</html>
